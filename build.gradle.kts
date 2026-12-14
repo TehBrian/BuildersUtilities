@@ -56,6 +56,10 @@ tasks {
 
 	shadowJar {
 		archiveClassifier.set("")
+		filesMatching("META-INF/services/**") {
+			duplicatesStrategy = DuplicatesStrategy.INCLUDE
+		}
+		mergeServiceFiles()
 
 		val libsPackage = "${project.group}.${project.name}.libs"
 		fun moveToLibs(vararg patterns: String) {
