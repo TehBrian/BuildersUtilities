@@ -4,7 +4,7 @@ plugins {
 	id("com.gradleup.shadow") version "9.6.1"
 	id("xyz.jpenilla.run-paper") version "3.1.0"
 	id("net.kyori.indra.checkstyle") version "4.1.0"
-	id("io.github.ben-manes.versions") version "0.65.0"
+	id("io.github.ben-manes.versions") version "0.67.0"
 }
 
 group = "dev.tehbrian"
@@ -22,16 +22,16 @@ repositories {
 }
 
 dependencies {
-	paperweight.paperDevBundle("26.3.build.+")
+	paperweight.paperDevBundle("26.4.build.+")
 	compileOnly("org.jspecify:jspecify:1.0.1")
 	implementation("org.bstats:bstats-bukkit:3.2.1")
 	implementation("org.incendo:cloud-paper:2.0.1")
 	implementation("org.incendo:cloud-minecraft-extras:2.0.1")
 	implementation("com.google.inject:guice:7.0.0")
-	implementation("org.spongepowered:configurate-yaml:4.2.0")
-	implementation("dev.tehbrian:agna-configurate:1.2.4")
-	implementation("dev.tehbrian:agna-paper:1.2.4")
-	implementation("dev.tehbrian:mayi-paper:1.0.1")
+	implementation("org.geysermc.configurate:configurate-yaml:4.3.0")
+	implementation("dev.tehbrian:agna-configurate:1.2.5")
+	implementation("dev.tehbrian:agna-paper:1.2.5")
+	implementation("dev.tehbrian:mayi-paper:1.0.2")
 }
 
 tasks {
@@ -79,12 +79,13 @@ tasks {
 				"org.aopalliance",
 				"org.bstats",
 				"org.checkerframework",
+				"org.geysermc.configurate",
 				"org.incendo.cloud",
 				"org.spongepowered",
 		)
 	}
 
 	runServer {
-		minecraftVersion("26.3")
+		minecraftVersion("26.4")
 	}
 }

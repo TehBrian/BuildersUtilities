@@ -3,9 +3,9 @@ package dev.tehbrian.buildersutilities.config;
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
 import dev.tehbrian.agna.configurate.AbstractDataConfig;
+import org.geysermc.configurate.yaml.YamlConfigurationLoader;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Setting;
-import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 
 import java.nio.file.Path;
 
