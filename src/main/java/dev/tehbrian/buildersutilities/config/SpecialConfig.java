@@ -2,10 +2,8 @@ package dev.tehbrian.buildersutilities.config;
 
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
-import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.tehbrian.agna.configurate.AbstractConfig;
-import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
+import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
 import org.slf4j.Logger;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -43,8 +41,8 @@ public final class SpecialConfig extends AbstractConfig<YamlConfigurateWrapper> 
 		for (final String itemString : itemStrings) {
 			final ItemStack item;
 			try {
-				item = ArgumentTypes.itemStack().parse(new StringReader(itemString));
-			} catch (final CommandSyntaxException e) {
+				item = Bukkit.getItemFactory().createItemStack(itemString);
+			} catch (final IllegalArgumentException e) {
 				this.logger.warn("The item {} could not be parsed", itemString);
 				this.logger.warn("Skipping this item. Please check your {}", fileName);
 				this.logger.warn("Printing stack trace", e);
